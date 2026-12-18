@@ -72,4 +72,21 @@ check (Balance >= 1000);
 
 alter table Accounts add primary key (AccountID);
 describe Accounts;
+alter table Accounts add column CustomerID int;
+alter table Accounts add constraint foreign key (CustomerID) references Customer (CustomerID);
 
+insert into Customer 
+(CustomerId, Firstname, Lastname, Email, Phone, AccountCreationDate)
+values (101, "Rahul", "Sharma", "rahul@gmail.com", "9876543210", "2015-10-10");
+
+insert into Accounts
+(AccountID, CustomerID, AccountType, Balance)
+values (201, 101, "Savings", 20000);
+
+select * from Customer;
+select * from Accounts;
+
+-- lets update the value that we forgot to add in the table
+update Customer
+set DateOfBirth = "1999-09-08"
+where CustomerID = 101;
