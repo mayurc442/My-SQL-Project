@@ -65,3 +65,12 @@ VALUES
    select * from employees order by salary desc; -- it will show salary in descending order
    select * from employees order by salary desc limit 3;  -- top three
    select * from employees order by salary desc limit 1 offset 1; -- it will show second highest
+   
+   
+   select first_name, salary,
+   case
+	when salary>=75000 then "High employee"
+    when salary>=50000 then "Mid employee"
+    else "Normal employee" end 
+    as Employee_type
+   from employees;

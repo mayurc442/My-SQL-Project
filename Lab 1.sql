@@ -90,3 +90,7 @@ select * from Accounts;
 update Customer
 set DateOfBirth = "1999-09-08"
 where CustomerID = 101;
+
+alter table Customer
+drop column AccountCreationDate;
+

@@ -10,7 +10,7 @@ duration varchar(50) not null,
 fees decimal(10,2) not null
 );
 select * from courses ;
-
+describe courses;
 insert into courses (
 course_name, duration, fees)
 values ("DSDA", "6 month", 90000.00),
